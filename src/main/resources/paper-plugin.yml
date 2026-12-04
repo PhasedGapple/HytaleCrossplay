@@ -1,0 +1,6 @@
+name: HytaleCrossplay
+version: '${version}'
+
+main: org.PhasedGapple.HytaleCrossplay
+api-version: '1.21.11'
+load: POSTWORLD

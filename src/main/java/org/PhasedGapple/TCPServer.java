@@ -1,0 +1,72 @@
+package org.PhasedGapple;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.util.Objects;
+import java.util.logging.Logger;
+
+public class TCPServer {
+    private Socket client;
+
+    public void start(int port, Logger logger, String authkey) {
+        new Thread(() -> {
+            try (ServerSocket server = new ServerSocket(port)) {
+                logger.info("[HytaleCrossplay] TCP Server successfully started!");
+
+                while (true) {
+                    client = server.accept();
+
+                    logger.info("[HytaleCrossplay] Hytale Connection Received: " + client.getInetAddress());
+
+                    new Thread(() -> handleServer(logger, authkey)).start();
+                }
+            }
+            catch (IOException e) {
+                e.printStackTrace();
+            }
+        }).start();
+    }
+
+    private void handleServer(Logger logger, String authkey) {
+        boolean authenticated = false;
+
+        try {
+            BufferedReader in = new BufferedReader(new InputStreamReader(client.getInputStream()));
+
+            String read = in.readLine();
+
+            if (!Objects.equals(authkey, read)) {
+                logger.warning("[HytaleCrossplay] Invalid authkey from " + client.getInetAddress());
+                logger.warning("Given authkey: " + read);
+                client.close();
+                return;
+            }
+
+            logger.info("[HytaleCrossplay] Hytale Server authenticated!");
+
+
+            while ((read = in.readLine()) != null) {
+                // This is the process of receiving events :D
+                String[] command = read.split(" ");
+
+                if (Objects.equals(command[0], "JOIN"))
+                {
+                    // Format: JOIN <USERNAME>
+                    String username = command[1];
+
+
+                }
+                else
+                    logger.info("Invalid Command received: " + command[0]);
+            }
+
+        } catch (IOException e) {
+            if (!client.isClosed()) {
+                logger.warning("[HytaleCrossplay] Connection error: " + e.getMessage());
+            }
+        }
+    }
+}
