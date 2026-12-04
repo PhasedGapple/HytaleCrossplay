@@ -1,15 +1,21 @@
 package org.PhasedGapple;
 
+import org.geysermc.mcprotocollib.network.ClientSession;
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.util.Map;
 import java.util.Objects;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Logger;
 
 public class TCPServer {
     private Socket client;
+    MinecraftBridge bridge = new MinecraftBridge();
+    private final Map<String, ClientSession> clients = new ConcurrentHashMap<>();
 
     public void start(int port, Logger logger, String authkey) {
         new Thread(() -> {
@@ -57,7 +63,9 @@ public class TCPServer {
                     // Format: JOIN <USERNAME>
                     String username = command[1];
 
+                    ClientSession mcsession = bridge.connectOffline(username);
 
+                    clients.put(username, mcsession);
                 }
                 else
                     logger.info("Invalid Command received: " + command[0]);

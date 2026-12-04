@@ -1,5 +1,6 @@
 plugins {
     id("java-library")
+    id("com.gradleup.shadow") version "9.6.1"
 }
 
 repositories {
@@ -18,4 +19,15 @@ java {
 }
 
 tasks {
+    processResources {
+        filteringCharset = "UTF-8"
+        filesMatching("paper-plugin.yml") {
+            expand("version" to project.version)
+        }
+    }
+
+    shadowJar {
+        archiveClassifier.set("all")
+        mergeServiceFiles()
+    }
 }
