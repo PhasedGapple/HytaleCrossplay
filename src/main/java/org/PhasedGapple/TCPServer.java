@@ -1,6 +1,10 @@
 package org.PhasedGapple;
 
 import org.geysermc.mcprotocollib.network.ClientSession;
+import org.geysermc.mcprotocollib.network.Session;
+import org.geysermc.mcprotocollib.protocol.packet.ingame.serverbound.level.ServerboundPlayerInputPacket;
+import org.geysermc.mcprotocollib.protocol.packet.ingame.serverbound.player.ServerboundMovePlayerPosPacket;
+import org.geysermc.mcprotocollib.protocol.packet.ingame.serverbound.player.ServerboundMovePlayerPosRotPacket;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -66,6 +70,16 @@ public class TCPServer {
                     ClientSession mcsession = bridge.connectOffline(username);
 
                     clients.put(username, mcsession);
+                } else if (Objects.equals(command[0], "MOVE")) {
+                    Session session = clients.get(command[1]);
+
+                    double x = Double.parseDouble(command[2]);
+                    double y = Double.parseDouble(command[3]);
+                    double z = Double.parseDouble(command[4]);
+                    float yaw = Float.parseFloat(command[5]);
+                    float pitch = Float.parseFloat(command[6]);
+
+                    session.send(new ServerboundMovePlayerPosRotPacket(true, true, x, y, z, yaw, pitch));
                 }
                 else
                     logger.info("Invalid Command received: " + command[0]);
