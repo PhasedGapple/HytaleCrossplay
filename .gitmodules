@@ -1,0 +1,6 @@
+[submodule "HytaleCrossplay"]
+	path = HytaleCrossplay
+	url = https://github.com/PhasedGapple/HytaleCrossplay
+[submodule "HytaleCrossplay-HytaleMod"]
+	path = HytaleCrossplay-HytaleMod
+	url = https://github.com/PhasedGapple/HytaleCrossplay
