@@ -1,5 +1,8 @@
 # HytaleCrossplay
 Crossplay between Minecraft and Hytale!
+<img width="1027" height="607" alt="image" src="https://github.com/user-attachments/assets/16a46c0b-41b3-4c63-90ac-afa7ac7613c1" />
+
+> My PC cannot keep up with the rescources making this uses (I have a Ryzen 5 5600, 16GB RAM, RTX4060TI) and hytale server is limiting me so I have to stop development.
 ## How does it work
 There are 2 instances where you need to run this plugin. The host (a minecraft server) and a client (a hytale server). \
 \
