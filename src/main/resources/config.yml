@@ -1,0 +1,3 @@
+port: 23464
+authkey: "PLEASE-CHANGE-THIS-TO-SOMETHING-SECURE"
+prefix: "!HT!"

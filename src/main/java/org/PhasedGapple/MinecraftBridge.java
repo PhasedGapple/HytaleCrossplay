@@ -1,6 +1,9 @@
 package org.PhasedGapple;
 
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.entity.Player;
+import org.bukkit.plugin.java.JavaPlugin;
 import org.geysermc.mcprotocollib.network.ClientSession;
 import org.geysermc.mcprotocollib.network.Session;
 import org.geysermc.mcprotocollib.network.event.session.SessionAdapter;
@@ -18,7 +21,7 @@ import java.net.InetSocketAddress;
 import java.util.logging.Logger;
 
 public class MinecraftBridge {
-    public ClientSession connectOffline(String username)
+    public ClientSession connectOffline(String username, double x, double y, double z)
     {
         String prefix = "!HT!";
 
@@ -28,15 +31,15 @@ public class MinecraftBridge {
 
         ClientSession client = ClientNetworkSessionFactory.factory().setRemoteSocketAddress(new InetSocketAddress("127.0.0.1", Bukkit.getPort())).setProtocol(protocol).create();
 
+        String finalUsername = username;
         client.addListener(new SessionAdapter() {
             @Override
             public void packetReceived(Session session, Packet packet)
             {
                 if (packet instanceof ClientboundLoginPacket)
                     session.send(ServerboundPlayerLoadedPacket.INSTANCE);
-                else if (packet instanceof ClientboundPlayerPositionPacket pos) {
+                else if (packet instanceof ClientboundPlayerPositionPacket pos)
                     session.send(new ServerboundAcceptTeleportationPacket(pos.getId()));
-                }
             }
         });
 
