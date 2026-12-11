@@ -21,9 +21,6 @@ java {
 tasks {
     processResources {
         filteringCharset = "UTF-8"
-        filesMatching("paper-plugin.yml") {
-            expand("version" to project.version)
-        }
     }
 
     shadowJar {

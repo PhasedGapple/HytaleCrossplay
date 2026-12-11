@@ -1,5 +1,5 @@
 name: HytaleCrossplay
-version: '${version}'
+version: '0.1'
 
 main: org.PhasedGapple.HytaleCrossplay
 api-version: '1.21.11'

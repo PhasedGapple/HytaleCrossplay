@@ -12,6 +12,9 @@ And on hytale the host tells the client to tell hytale to make fake players to d
 - Simple map syncing with those some blocks (at /sync-hytalemap, read more on that in this readme)
 ## When will it be finished
 Honestly, my project is something which I wouldn't want to finish. It's just too hard and unstable to pull off with the Hytale Server software and there hasnt been any project for a custom one, which means my biggest limitation is their server. It's the speeds and stability on bulk tasks which lack my skill to make it work on official hytale servers.
+## Hytale & Minecraft versions
+- Hytale: Any version which is made after December 2026
+- Minecraft: 1.21.11
 ## How to use
 1. Download the minecraft plugin jar and hytale plugin jar from [here](https://github.com/PhasedGapple/HytaleCrossplay/releases)
 2. Place the minecraft plugin jar into the minecraft server's plugins folder and the hytale plugin jar into the hytale server's mods folder.
