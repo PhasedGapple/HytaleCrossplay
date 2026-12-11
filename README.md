@@ -1,5 +1,8 @@
 # HytaleCrossplay
 Crossplay between Minecraft and Hytale!
+<img width="1027" height="607" alt="image" src="https://github.com/user-attachments/assets/16a46c0b-41b3-4c63-90ac-afa7ac7613c1" />
+
+> My PC cannot keep up with the rescources making this uses (I have a Ryzen 5 5600, 16GB RAM, RTX4060TI) and hytale server is limiting me so I have to stop development.
 ## How does it work
 There are 2 instances where you need to run this plugin. The host (a minecraft server) and a client (a hytale server). \
 \
@@ -23,7 +26,7 @@ Honestly, my project is something which I wouldn't want to finish. It's just too
 5. Make sure online-mode on the minecraft server is false! Else the hytale player will NOT be able to connect to the minecraft server.
 6. Restart both servers and make sure hytale's start position has relevant blocks in minecraft. Check your hytale spawn coords by clicking F7. After that teleport the hytale player inside of minecraft to that position and place a plattform there. Make sure to do this fast enough before hytale player gets kicked for flying.
 ## Commands
-- `/sync-hytalemap` - Syncs the map from minecraft to hytale. **NOTE: VERY BUGGY, TIMES OUT BOTH HYTALE AND MINECRAFT PLAYERS, IS TIME CONSUMING AND BUGGY AND DOESNT WORK IN ITS REGION.** The range is 256x256 and syncs height 0 to 200.
+- `/sync-hytalemap` - Syncs the map from minecraft to hytale. **NOTE: VERY BUGGY, TIMES OUT BOTH HYTALE AND MINECRAFT PLAYERS, IS TIME CONSUMING AND BUGGY AND DOESNT WORK IN ITS REGION AND I DOUBT YOU'LL FINISH IT BEFORE HOURS WITH A CPU WHICH IS NOT A MONSTER.** The range is 256x256 and syncs height 0 to 200.
 ## Disclaimer
 This plugin is not affiliated with Mojang or Hytale. It is a fan-made project and is not responsible for any issues that may arise from using it. **We absolutely do not recommend using this in public servers outside of testing.**
 ## Usage of AI
